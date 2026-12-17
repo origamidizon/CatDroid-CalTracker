@@ -1,8 +1,4 @@
-unzip CatDroid-CalTracker-Native.zip
-shopt -s dotglob
-mv CatDroid-CalTracker-Native/* .
-rmdir CatDroid-CalTracker-Native
-rm CatDroid-CalTracker-Native.zip
-git add .
-git commit -m "CatDroid CalTracker Native"
-git push -u origin HEAD
+gh auth login
+gh repo create catdroid-caltracker --private --source=. --push
+gh run watch
+gh run download -n CatDroid-CalTracker-Native-apk
