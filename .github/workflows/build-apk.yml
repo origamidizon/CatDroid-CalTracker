@@ -20,6 +20,11 @@ jobs:
           echo "โปรเจกต์อยู่ที่: $PROJ"
           echo "PROJ=$PROJ" >> "$GITHUB_ENV"
 
+      - name: แพตช์แก้ข้อผิดพลาด 2 จุด
+        run: |
+          sed -i 's/vm\.showToast(tr("copied"))/vm.showToast(vm.t("copied"))/' "$PROJ/app/src/main/java/com/catdroid/caltracker/ui/ScreenAdd.kt"
+          sed -i 's#Font(am, "fonts/\$file", fw)#Font("fonts/$file", am, fw)#' "$PROJ/app/src/main/java/com/catdroid/caltracker/ui/Theme.kt"
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
