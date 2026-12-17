@@ -1,0 +1,45 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: แตกไฟล์ zip ของโปรเจกต์
+        run: |
+          ZIP="$(ls *.zip | head -n 1)"
+          echo "พบไฟล์: $ZIP"
+          unzip -q "$ZIP" -d src
+          PROJ="$(dirname "$(find src -name settings.gradle | head -n 1)")"
+          echo "โปรเจกต์อยู่ที่: $PROJ"
+          echo "PROJ=$PROJ" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: โหลดฟอนต์
+        run: python3 "$PROJ/scripts/fetch_fonts.py"
+        continue-on-error: true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: คอมไพล์ APK
+        run: |
+          cd "$PROJ"
+          gradle assembleRelease --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CatDroid-CalTracker-Native-apk
+          path: ${{ env.PROJ }}/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
