@@ -1,4 +1,0 @@
-gh auth login
-gh repo create catdroid-caltracker --private --source=. --push
-gh run watch
-gh run download -n CatDroid-CalTracker-Native-apk
